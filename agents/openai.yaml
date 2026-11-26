@@ -1,0 +1,3 @@
+interface:
+  display_name: "Discussion Planning Log"
+  short_description: "Track questions, decisions, branches, and progress"
