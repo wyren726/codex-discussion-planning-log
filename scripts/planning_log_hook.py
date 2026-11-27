@@ -234,7 +234,9 @@ def main() -> int:
             event_name,
             f"Planning log: {path}\n"
             "Before responding, write any changed question, status, decision, divergence, blocker, or next step. "
-            "Preserve parent-child relations for divergence branches.\n\n"
+            "Preserve parent-child relations for divergence branches. "
+            "When the next step is concrete and authorized, continue it or monitor it instead of asking for routine confirmation. "
+            "Ask only when progress requires user input, approval, credentials, a scope decision, an irreversible action, or a real blocker.\n\n"
             "Current planning snapshot:\n" + progress_snapshot(path),
         )
         return 0

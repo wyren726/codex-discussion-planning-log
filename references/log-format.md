@@ -27,6 +27,9 @@ the individual question items and the event log.
 - In discussion: `<items>`
 - Blocked: `<items>`
 - Next step: `<one concrete step>`
+- Next action mode: `continue|monitor|awaiting_user`
+- Continuation condition: `<condition that ends the next action or monitoring>`
+- Stop reason: `<required only for awaiting_user or blocked>`
 
 ## Main Questions
 
@@ -42,6 +45,9 @@ the individual question items and the event log.
 - Evidence: <evidence or constraints that affected the decision>
 - Conclusion: <current conclusion, or `not decided`>
 - Open issues: <remaining uncertainty>
+- Next action: <the concrete action to continue or monitor>
+- Continuation condition: <when the next action ends or returns to the parent>
+- Stop reason: <why progress is waiting or blocked, when applicable>
 - Last updated: <local ISO timestamp>
 
 ## Divergence Branches

@@ -51,6 +51,28 @@ The hook handles mechanical lifecycle work.
 If a hook fails, continue the user task and repair the log with the control
 script. Do not claim that a hook is active merely because its script exists.
 
+## Autonomous continuation
+
+Treat `Global Progress → Next step` as an executable plan. When it is concrete
+and already authorized, continue it in the active turn instead of asking whether
+to proceed.
+
+- `continue` means perform the next safe action immediately.
+- `monitor` means check the started process or condition until its completion
+  condition, a reasonable polling limit, or a real blocker is reached.
+- `awaiting_user` means the next useful action depends on missing information,
+  explicit approval, credentials, a scope choice, an irreversible action, or an
+  external side effect beyond current authorization.
+- `blocked` means a technical dependency prevents useful progress after the
+  available diagnostic steps have been attempted.
+
+Before changing a task to `awaiting_user`, complete any safe diagnostic,
+verification, or cleanup step that can advance it. Record the concrete next
+action, continuation condition, and stop reason in the log when they change.
+Hooks provide lifecycle context and do not create background execution after a
+reply has ended. Long-running work must either be monitored during the active
+turn or record the condition for the next authorized check.
+
 ## Turn protocol
 
 Before composing each reply:
