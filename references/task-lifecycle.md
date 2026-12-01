@@ -42,10 +42,41 @@ Emit the full task summary only when one of these conditions holds:
 Do not emit the full summary for greetings, clarification, capability tests,
 tool-call progress, intermediate findings, or a request waiting on the user.
 
+## Multi-round diagnosis
+
+For a task that went through multiple rounds of diagnosis, configuration
+changes, verification, rollback, or plan switches, an intermediate round is
+not final completion. Until final verification exists, report only the current
+progress, evidence, failure cause, and next step, and do not repeat a "task
+fully solved" summary.
+
+Emit one full summary only after all of the following hold:
+
+1. The current attempt has actual success evidence, or it is explicitly
+   confirmed that the problem cannot be solved further.
+2. The user was asked explicitly whether this attempt succeeded.
+3. The user confirmed success, or accepted the "cannot be solved" conclusion.
+4. The user was asked explicitly whether a full retrospective is needed and
+   answered yes.
+
+The full summary must cover the whole task, not only the last step: problem
+background, initial symptoms, key evidence, every attempt, every failure and
+its cause, the final solution, the final verification result, and remaining
+limitations.
+
+Each round must separately state: the evidence observed at the time, the
+judgment or hypothesis formed from it, the concrete action taken, the reason
+for choosing it and the expected verification target, the actual result, the
+failure mode or side effects, and how that result affects the next judgment.
+Do not reduce a round to "tried A, B, C", and do not backfill a later
+conclusion into what was known at the time.
+
+## Full summary structure
+
 The full summary uses the user's established structure.
 
 ```markdown
-生效了，好。问题到这儿完整解决了——
+生效了，好。问题到这儿完整解决了——🎉🎉🎉～
 
 **根因**：一句准确说明导致问题的原因
 
@@ -56,9 +87,10 @@ The full summary uses the user's established structure.
 要不要我把这次任务归档成笔记存到 `06 任务/10 agent tasks/` 下？（会附上当前 session ID）
 ```
 
-Omit `附带发现` when there is nothing relevant. Use the celebration suffix only
-for a confirmed successful terminal result. Do not use it for unfinished or
-unverified work.
+Omit `附带发现` when there is nothing relevant. Append `🎉🎉🎉～` to the fixed
+opening line only after the full summary confirms a successful resolution;
+use only this celebration emoji and do not mix in others. Do not use
+celebratory conclusions or emoji for unfinished, failed, or unverified work.
 
 ## Archive response
 
